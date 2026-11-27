@@ -1,5 +1,11 @@
 # Settings for the GitHub Pages website (it shows README.md as the home page)
 title: Inventory Health Check
 description: A simple SQL project that finds what to reorder, how much to order, and where cash is tied up in too much stock.
-image: /og-image.png
 author: Ibrahim Camara
+
+# The picture LinkedIn and other sites show when the link is shared
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /og-image.png
