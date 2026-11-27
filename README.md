@@ -17,6 +17,7 @@ A simple **SQL project** that answers the questions a warehouse team asks every 
 | Healthy products | 23 of 43 (53%) |
 
 ### Stock health
+
 | Status | Products | Stock value | |
 |---|---:|---:|---|
 | Healthy | 23 | $277,107 | `████████████████████` |
@@ -74,6 +75,7 @@ New SQL: `SELECT`, `COUNT`, `SUM`, `ROUND` · [01_look_at_the_stock.sql](sql/01_
 SELECT ROUND(SUM(on_hand * unit_cost)) AS total_stock_value
 FROM stock;
 ```
+
 | total_stock_value |
 |---:|
 | 552,684 |
@@ -89,6 +91,7 @@ FROM stock
 GROUP BY category
 ORDER BY stock_value DESC;
 ```
+
 | category | products | units_on_hand | stock_value | |
 |---|---:|---:|---:|---|
 | Outdoor | 8 | 8,271 | 203,476 | `████████████████████` |
@@ -110,6 +113,7 @@ FROM stock
 WHERE avg_daily_sales > 0
 ORDER BY days_of_cover;
 ```
+
 | product | on_hand | avg_daily_sales | days_of_cover |
 |---|---:|---:|---:|
 | Water Bottle | 0 | 8.2 | 0 |
@@ -162,6 +166,7 @@ FROM stock_health
 WHERE status IN ('Out of stock', 'Reorder now')
 ORDER BY status, order_cost DESC;
 ```
+
 | status | product | on_hand | reorder_point | order_qty | order_cost | |
 |---|---|---:|---:|---:|---:|---|
 | Out of stock | Water Bottle | 0 | 189 | 303 | 1,818 | `█` |
@@ -187,6 +192,7 @@ FROM stock_health
 WHERE status IN ('Overstock', 'Dead stock')
 ORDER BY excess_value DESC;
 ```
+
 | status | product | on_hand | days_of_cover | excess_value | |
 |---|---|---:|---:|---:|---|
 | Overstock | Insulated Cooler | 4,464 | 153.4 | 34,020 | `████████████████████` |
