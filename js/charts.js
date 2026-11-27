@@ -79,7 +79,7 @@ function drawPareto(box, rows, money) {
   // The curve, with a dot for every product
   const points = [[x(0), y(0)]].concat(ranked.map(function (r, i) { return [x(i + 1), y(r.cumulativeShare)]; }));
   svgEl("polyline", { points: points.map(function (p) { return p.join(","); }).join(" "), class: "curve" }, svg);
-  const dots = ranked.map(function (r, i) { return svgEl("circle", { cx: x(i + 1), cy: y(r.cumulativeShare), r: 2.6, class: "pt" }, svg); });
+  const dots = ranked.map(function (r, i) { return svgEl("circle", { cx: x(i + 1), cy: y(r.cumulativeShare), r: 3, class: "pt" }, svg); });
 
   // Hover: find the nearest product
   const cross = svgEl("line", { y1: m.t, y2: m.t + ih, class: "cross", visibility: "hidden" }, svg);
@@ -90,15 +90,15 @@ function drawPareto(box, rows, money) {
     const px = (event.clientX - box2.left) * (W / box2.width);
     const i = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / iw * n) - 1));
     const r = ranked[i];
-    if (last !== null) dots[last].setAttribute("r", 2.6);
-    dots[i].setAttribute("r", 5); last = i;
+    if (last !== null) { dots[last].setAttribute("r", 3); dots[last].classList.remove("on"); }
+    dots[i].setAttribute("r", 5.5); dots[i].classList.add("on"); last = i;
     cross.setAttribute("x1", x(i + 1)); cross.setAttribute("x2", x(i + 1)); cross.setAttribute("visibility", "visible");
     showTip("<b>#" + r.rank + " " + r.product + "</b>Class " + r.abc + " · " + r.category +
       "<br>Annual value " + money(r.annualValue) + "<br>Running total " + Math.round(r.cumulativeShare * 100) + "% of value", event);
   });
   hit.addEventListener("mouseleave", function () {
     hideTip(); cross.setAttribute("visibility", "hidden");
-    if (last !== null) dots[last].setAttribute("r", 2.6);
+    if (last !== null) { dots[last].setAttribute("r", 3); dots[last].classList.remove("on"); }
   });
   return count;
 }
@@ -116,11 +116,11 @@ function drawStatusBars(box, summary, styles, money) {
   const iw = W - left - right;
   list.forEach(function (d, i) {
     const y = 2 + i * (bh + gap), st = styles[d.status];
-    svgEl("circle", { cx: 10, cy: y + bh / 2, r: 9, fill: st.color }, svg);
-    svgEl("text", { x: 10, y: y + bh / 2 + 4, "text-anchor": "middle", style: "fill:" + st.ink + ";font-size:11px;font-weight:700" }, svg, st.icon);
-    svgEl("text", { x: 26, y: y + bh / 2 + 4, class: "val" }, svg, d.status);
+    svgEl("circle", { cx: 11, cy: y + bh / 2, r: 10, fill: st.color, class: "bar-outline" }, svg);
+    svgEl("text", { x: 11, y: y + bh / 2 + 4, "text-anchor": "middle", style: "fill:" + st.ink + ";font-size:11px;font-weight:800" }, svg, st.icon);
+    svgEl("text", { x: 28, y: y + bh / 2 + 4, class: "val", style: "font-weight:600" }, svg, d.status);
     const w = d.count ? Math.max(3, d.count / max * iw) : 0;
-    if (w) svgEl("path", { d: barPath(left, y, w, bh), fill: st.color }, svg);
+    if (w) svgEl("path", { d: barPath(left, y, w, bh), fill: st.color, class: "bar-outline" }, svg);
     svgEl("text", { x: left + w + 8, y: y + bh / 2 + 4, class: "val" }, svg,
       d.count + (compact ? "" : d.count === 1 ? " product" : " products") + " · " + money(d.value));
     const hit = svgEl("rect", { x: 0, y: y - gap / 2, width: W, height: bh + gap, class: "hit" }, svg);

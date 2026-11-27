@@ -16,39 +16,53 @@
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Inventory Health Check: stock KPIs, ABC analysis and an action list">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232a78d6'/%3E%3Crect x='11' y='14' width='26' height='22' rx='3' stroke='white' stroke-width='2.6' fill='none'/%3E%3Cpath d='M11 21h26' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M18 28.5l4 4 8-8.5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='10' fill='%23ffc93c' stroke='%231d1b18' stroke-width='2.5'/%3E%3Crect x='11' y='14' width='26' height='22' rx='3' stroke='%231d1b18' stroke-width='2.8' fill='none'/%3E%3Cpath d='M11 21h26' stroke='%231d1b18' stroke-width='2.8'/%3E%3Cpath d='M18 28.5l4 4 8-8.5' stroke='%231d1b18' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&family=Saira+Stencil+One&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="hazard" aria-hidden="true"></div>
 <div class="wrap">
 
-  <header class="top">
+  <header class="card top">
     <div class="brand">
       <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-        <rect class="tile" width="48" height="48" rx="12"/>
-        <rect x="11" y="14" width="26" height="22" rx="3" stroke="#fff" stroke-width="2.6" fill="none"/>
-        <path d="M11 21h26" stroke="#fff" stroke-width="2.6"/>
-        <path d="M18 28.5l4 4 8-8.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="1.25" y="1.25" width="45.5" height="45.5" rx="10" fill="#ffc93c" stroke="#1d1b18" stroke-width="2.5"/>
+        <rect x="11" y="14" width="26" height="22" rx="3" stroke="#1d1b18" stroke-width="2.8" fill="none"/>
+        <path d="M11 21h26" stroke="#1d1b18" stroke-width="2.8"/>
+        <path d="M21 14v7" stroke="#1d1b18" stroke-width="2.2"/>
+        <path d="M27 14v7" stroke="#1d1b18" stroke-width="2.2"/>
+        <path d="M18 28.5l4 4 8-8.5" stroke="#1d1b18" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <div>
+        <p class="eyebrow">Stock control · Portfolio project</p>
         <h1>Inventory Health Check</h1>
         <p class="sub">See what to reorder, what's overstocked and which products matter most</p>
       </div>
     </div>
+    <div class="barcode-box" aria-hidden="true">
+      <svg class="barcode" id="barcode" preserveAspectRatio="none"></svg>
+      <span>IHC-2026-0043</span>
+    </div>
+  </header>
+
+  <div class="toolbar-row">
+    <p class="source" id="source"></p>
     <div class="actions">
       <button type="button" class="btn" id="btn-sample">Use sample data</button>
       <label class="btn primary" for="file">Upload your CSV</label>
       <input type="file" id="file" accept=".csv,text/csv" hidden>
       <button type="button" class="btn" id="btn-template">Download template</button>
     </div>
-  </header>
-  <p class="source" id="source"></p>
+  </div>
   <div class="message" id="message" role="alert"></div>
 
   <section class="card section" aria-labelledby="set-h">
     <div class="card-head">
       <div>
-        <h2 id="set-h">Settings</h2>
+        <h2 id="set-h"><span class="tag">01</span>Settings</h2>
         <p class="note">Change these and watch every number update</p>
       </div>
     </div>
@@ -91,7 +105,7 @@
     <section class="card" aria-labelledby="abc-h">
       <div class="card-head">
         <div>
-          <h2 id="abc-h">Which products matter most? (ABC analysis)</h2>
+          <h2 id="abc-h"><span class="tag">02</span>Which products matter most?</h2>
           <p class="note" id="abc-note"></p>
         </div>
       </div>
@@ -101,7 +115,7 @@
     <section class="card" aria-labelledby="health-h">
       <div class="card-head">
         <div>
-          <h2 id="health-h">Stock health</h2>
+          <h2 id="health-h"><span class="tag">03</span>Stock health</h2>
           <p class="note">Products in each status, and the stock value they hold</p>
         </div>
       </div>
@@ -116,7 +130,7 @@
   <section class="card section" aria-labelledby="list-h">
     <div class="card-head">
       <div>
-        <h2 id="list-h">Action list</h2>
+        <h2 id="list-h"><span class="tag">04</span>Action list</h2>
         <p class="note">Most urgent first. Click any product to see how its numbers are worked out.</p>
       </div>
       <button type="button" class="btn" id="btn-export">Download as CSV</button>
@@ -138,7 +152,7 @@
   <section class="card section how" aria-labelledby="how-h">
     <div class="card-head">
       <div>
-        <h2 id="how-h">How it works</h2>
+        <h2 id="how-h"><span class="tag">05</span>How it works</h2>
         <p class="note">Every number on this page comes from these formulas. The JavaScript is in <code>js/calculations.js</code>; each formula is also written in SQL.</p>
       </div>
     </div>
@@ -254,8 +268,9 @@ FROM stock_targets;</code></pre></details>
   </section>
 
   <footer>
-    © 2026 Ibrahim Camara · Portfolio project · Sample data is fictional ·
-    <a href="https://github.com/Ibbygit77/inventory-health-check">Source code on GitHub</a>
+    <div class="hazard" aria-hidden="true"></div>
+    <p>© 2026 Ibrahim Camara · Portfolio project · Sample data is fictional ·
+    <a href="https://github.com/Ibbygit77/inventory-health-check">Source code on GitHub</a></p>
   </footer>
 </div>
 

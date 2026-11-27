@@ -112,14 +112,15 @@ function renderReadouts() {
 function renderKpis(sum) {
   const pctExcess = sum.stockValue ? Math.round(sum.excessValue / sum.stockValue * 100) : 0;
   const pctHealthy = sum.products ? Math.round(sum.healthy / sum.products * 100) : 0;
+  // Each card gets a coloured strip on top that matches its meaning.
   const cards = [
-    ["Stock on hand", money(sum.stockValue), sum.products + " products, valued at cost"],
-    ["Need ordering", sum.needOrder + (sum.needOrder === 1 ? " product" : " products"), money(sum.orderValue) + " of suggested orders"],
-    ["Excess stock", money(sum.excessValue), pctExcess + "% of stock value is overstock or dead stock"],
-    ["Healthy products", pctHealthy + "%", sum.healthy + " of " + sum.products + " need no action"],
+    ["Stock on hand", money(sum.stockValue), sum.products + " products, valued at cost", "var(--tone-stock)"],
+    ["Need ordering", sum.needOrder + (sum.needOrder === 1 ? " product" : " products"), money(sum.orderValue) + " of suggested orders", "var(--warning)"],
+    ["Excess stock", money(sum.excessValue), pctExcess + "% of stock value is overstock or dead stock", "var(--serious)"],
+    ["Healthy products", pctHealthy + "%", sum.healthy + " of " + sum.products + " need no action", "var(--good)"],
   ];
   document.getElementById("kpis").innerHTML = cards.map(function (c) {
-    return '<div class="card kpi"><div class="label">' + c[0] + '</div><div class="value">' + c[1] +
+    return '<div class="card kpi" style="--tone:' + c[3] + '"><div class="label">' + c[0] + '</div><div class="value">' + c[1] +
       '</div><div class="detail">' + c[2] + "</div></div>";
   }).join("");
 }
@@ -130,7 +131,7 @@ function renderAbcChips(count) {
   state.rows.forEach(function (r) { share[r.abc] += r.annualValue; });
   const total = share.A + share.B + share.C || 1;
   document.getElementById("abc-chips").innerHTML = ["A", "B", "C"].map(function (c) {
-    return '<span class="chip"><b>Class ' + c + "</b> · " + count[c] + " products (" + Math.round(count[c] / n * 100) +
+    return '<span class="chip"><span class="class-tag class-' + c + '">Class ' + c + "</span>" + count[c] + " products (" + Math.round(count[c] / n * 100) +
       "%) · " + Math.round(share[c] / total * 100) + "% of value</span>";
   }).join("");
   document.getElementById("abc-note").textContent = count.A
@@ -229,9 +230,9 @@ function renderTable() {
     const open = state.open === r.sku;
     html += '<tr class="item' + (open ? " open" : "") + '" data-sku="' + escapeHtml(r.sku) + '" tabindex="0" aria-expanded="' + open + '">' +
       '<td class="l">' + badge(r.status) + "</td>" +
-      '<td class="l muted">' + escapeHtml(r.sku) + "</td>" +
+      '<td class="l sku">' + escapeHtml(r.sku) + "</td>" +
       '<td class="l">' + escapeHtml(r.product) + "</td>" +
-      '<td><span class="class-tag">' + r.abc + "</span></td>" +
+      '<td><span class="class-tag class-' + r.abc + '">' + r.abc + "</span></td>" +
       "<td>" + num(r.onHand) + "</td>" +
       "<td>" + num(r.avgDailySales, 1) + "</td>" +
       "<td>" + days(r.daysOfCover) + "</td>" +
@@ -351,7 +352,22 @@ function setup() {
     lastWidth = innerWidth; clearTimeout(timer); timer = setTimeout(render, 120);
   });
 
+  drawBarcode();
   loadCsv(SAMPLE_CSV, "Harbour & Co. sample stock list");
+}
+
+// The decorative barcode in the header: bar widths read from a fixed pattern.
+function drawBarcode() {
+  const svg = document.getElementById("barcode");
+  if (!svg) return;
+  const pattern = "21121312123112132112311213211231212131";
+  let x = 0;
+  for (let i = 0; i < pattern.length; i++) {
+    const w = Number(pattern[i]) * 2;
+    if (i % 2 === 0) svgEl("rect", { x: x, y: 0, width: w, height: 44, fill: "currentColor" }, svg);
+    x += w;
+  }
+  svg.setAttribute("viewBox", "0 0 " + x + " 44");
 }
 
 const themeParam = new URLSearchParams(location.search).get("theme");
