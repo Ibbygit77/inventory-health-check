@@ -1,5 +1,4 @@
-__pycache__/
-*.pyc
 .vscode/
 .claude/
 __*.html
+*.db-journal
