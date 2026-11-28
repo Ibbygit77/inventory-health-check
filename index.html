@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse SQL Lab · Inventory Health Check</title>
+<meta name="description" content="An interactive warehouse: every SKU colour-coded by stock status, with SQL you can run right in your browser.">
+<meta name="author" content="Ibrahim Camara">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Warehouse SQL Lab · Inventory Health Check">
+<meta property="og:description" content="An interactive warehouse: every SKU colour-coded by stock status, with SQL you can run right in your browser.">
+<meta property="og:url" content="https://ibbygit77.github.io/inventory-health-check/">
+<meta property="og:image" content="https://ibbygit77.github.io/inventory-health-check/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="card top">
+    <div>
+      <p class="eyebrow">Harbour &amp; Co. distribution centre · SQL project</p>
+      <h1>Warehouse SQL Lab</h1>
+      <p class="sub">Every SKU in the warehouse, colour-coded by stock health. Click a bin, or run the SQL yourself, right here in your browser.</p>
+    </div>
+    <div class="dock" aria-hidden="true"><span>DOCK 03</span><b>IHC</b></div>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="Key figures"><p class="loading">Loading warehouse.db…</p></section>
+
+  <section class="card section" aria-labelledby="floor-h">
+    <div class="card-head">
+      <h2 id="floor-h"><span class="tag">01</span>Warehouse floor</h2>
+      <div class="legend" id="legend"></div>
+    </div>
+    <p class="note">One aisle per category, one bin per SKU. Click a bin to look it up with SQL.</p>
+    <div class="floor" id="floor"></div>
+  </section>
+
+  <section class="card section" aria-labelledby="lab-h">
+    <div class="card-head">
+      <h2 id="lab-h"><span class="tag">02</span>Run the SQL</h2>
+      <p class="note">Pick a step, then press <b>Run</b> (or Ctrl+Enter). Highlight part of the SQL to run just that query.</p>
+    </div>
+    <div class="lab">
+      <nav class="steps" id="steps" aria-label="SQL steps"></nav>
+      <div class="editor-col">
+        <div class="editor-bar">
+          <span class="file" id="file-name">query.sql</span>
+          <div class="bar-buttons">
+            <button type="button" class="btn" id="btn-reset">Reset</button>
+            <button type="button" class="btn primary" id="btn-run">▶ Run</button>
+          </div>
+        </div>
+        <textarea id="editor" spellcheck="false" aria-label="SQL editor"></textarea>
+        <div id="results" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="hazard" aria-hidden="true"></div>
+    <p>SQL by Ibrahim Camara · Runs on SQLite in your browser (sql.js) · Sample data is fictional ·
+      <a href="https://github.com/Ibbygit77/inventory-health-check">SQL files on GitHub</a></p>
+  </footer>
+</div>
+<div id="tip" role="status"></div>
+
+<script src="vendor/sql-wasm.js"></script>
+<script src="site/app.js"></script>
+</body>
+</html>

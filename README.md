@@ -2,7 +2,9 @@
 
 A simple **SQL project** that answers the questions a warehouse team asks every week: **what to reorder, how much to order, and where cash is tied up in too much stock.** The idea comes from my time working in warehouse operations.
 
-**SQL only · SQLite · 43 products · fictional sample data (Harbour & Co.)**
+**SQL · SQLite · 43 products · fictional sample data (Harbour & Co.)**
+
+**[▶ Open the interactive Warehouse SQL Lab](https://ibbygit77.github.io/inventory-health-check/)**: every SKU on a colour-coded warehouse floor, and the SQL below runs right in your browser.
 
 ---
 
